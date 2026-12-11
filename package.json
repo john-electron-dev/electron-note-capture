@@ -1,0 +1,34 @@
+{
+  "author": "john-electron-dev",
+  "build": {
+    "appId": "dev.johnelectron.notecapture",
+    "files": [
+      "dist/**/*",
+      "src/renderer/index.html",
+      "package.json"
+    ],
+    "productName": "NoteCapture"
+  },
+  "description": "Tiny Electron + TypeScript desktop app: capture quick notes with a global shortcut, store them locally in JSON, search and export.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT",
+  "main": "dist/main.js",
+  "name": "electron-note-capture",
+  "private": false,
+  "scripts": {
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "tsc -p tsconfig.json",
+    "build:renderer": "esbuild src/renderer/renderer.ts --bundle --outfile=dist/renderer/renderer.js --format=iife --platform=browser && node -e \"require('node:fs').copyFileSync('src/renderer/index.html','dist/renderer/index.html')\"",
+    "dev": "npm run build && electron .",
+    "package": "npm run build && electron-builder",
+    "start": "electron .",
+    "test": "npm run build:main && node --test dist/lib/notes.test.js dist/lib/store.test.js"
+  },
+  "version": "0.1.0"
+}
