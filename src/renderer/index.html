@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NoteCapture</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f6; color: #222; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 20px; }
+      textarea { width: 100%; height: 80px; padding: 8px; box-sizing: border-box; }
+      input[type="search"] { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 12px; }
+      button { padding: 8px 14px; margin: 8px 8px 0 0; cursor: pointer; }
+      ul { list-style: none; padding: 0; }
+      li { background: #fff; border: 1px solid #ddd; padding: 10px; margin-top: 8px; }
+      .muted { color: #666; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>NoteCapture</h1>
+      <p class="muted">Press Ctrl+Shift+N anywhere to bring this window up, type a note, save it. Notes are stored locally only.</p>
+      <textarea id="text" placeholder="Type a quick note… use #tags like #work"></textarea><br />
+      <button id="add">Save note</button>
+      <button id="export">Export as text</button>
+      <input id="search" type="search" placeholder="Search notes…" />
+      <p id="message" class="muted"></p>
+      <ul id="list"></ul>
+    </div>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
